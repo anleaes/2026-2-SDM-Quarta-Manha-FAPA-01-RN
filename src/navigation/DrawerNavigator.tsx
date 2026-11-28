@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
@@ -13,6 +14,7 @@ export type DrawerParamList = {
   Home: undefined;
   Prescriptions: undefined;
   Vaccines: undefined;
+  CreateVaccine: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -58,6 +60,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
           title: 'Vacinas',
         }}
+      />
+      <Drawer.Screen
+        name="CreateVaccine"
+        component={CreateVaccineScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova vacina' }}
       />
     </Drawer.Navigator>
   );
