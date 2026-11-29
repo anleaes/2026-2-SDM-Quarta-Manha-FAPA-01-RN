@@ -5,6 +5,7 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
+import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 
@@ -15,6 +16,7 @@ export type DrawerParamList = {
   Prescriptions: undefined;
   Vaccines: undefined;
   CreateVaccine: undefined;
+  Manufacturers: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -65,6 +67,14 @@ const DrawerNavigator = () => {
         name="CreateVaccine"
         component={CreateVaccineScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Nova vacina' }}
+      />
+      <Drawer.Screen
+        name="Manufacturers"
+        component={ManufacturersScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
+          title: 'Fabricantes',
+        }}
       />
     </Drawer.Navigator>
   );
