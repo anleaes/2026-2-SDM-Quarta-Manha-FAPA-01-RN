@@ -1,8 +1,8 @@
-import { DrawerScreenProps } from '@react-navigation/drawer';
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { API_URL, authHeaders } from '../api';
+import { DrawerScreenProps } from '@react-navigation/drawer';
 import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
 
