@@ -1,8 +1,12 @@
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { API_URL, authHeaders } from '../api';
+import { DrawerScreenProps } from '@react-navigation/drawer';
+import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
+
+type Props = DrawerScreenProps<DrawerParamList, 'Vaccines'>;
 
 type Vaccine = {
   id: number;
@@ -21,7 +25,7 @@ type Manufacturer = {
   name: string;
 };
 
-const VaccinesScreen = () => {
+const VaccinesScreen = ({ navigation }: Props) => {
   const [vaccines, setVaccines] = useState<Vaccine[]>([]);
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -85,6 +89,11 @@ const VaccinesScreen = () => {
           data={vaccines}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
+          ListHeaderComponent={
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('CreateVaccine')}>
+              <Text style={styles.buttonText}>Cadastrar vacina</Text>
+            </TouchableOpacity>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma vacina cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
