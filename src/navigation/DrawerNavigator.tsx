@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
@@ -17,6 +18,7 @@ export type DrawerParamList = {
   Vaccines: undefined;
   CreateVaccine: undefined;
   Manufacturers: undefined;
+  CreateManufacturer: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -75,6 +77,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
           title: 'Fabricantes',
         }}
+      />
+      <Drawer.Screen
+        name="CreateManufacturer"
+        component={CreateManufacturerScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo fabricante' }}
       />
     </Drawer.Navigator>
   );

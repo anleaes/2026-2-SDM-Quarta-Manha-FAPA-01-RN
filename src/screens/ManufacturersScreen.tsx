@@ -1,8 +1,12 @@
+import { DrawerScreenProps } from '@react-navigation/drawer';
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { API_URL, authHeaders } from '../api';
+import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
+
+type Props = DrawerScreenProps<DrawerParamList, 'Manufacturers'>;
 
 type Manufacturer = {
   id: number;
@@ -12,7 +16,7 @@ type Manufacturer = {
   email: string;
 };
 
-const ManufacturersScreen = () => {
+const ManufacturersScreen = ({ navigation }: Props) => {
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -57,6 +61,11 @@ const ManufacturersScreen = () => {
           data={manufacturers}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
+          ListHeaderComponent={
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('CreateManufacturer')}>
+              <Text style={styles.buttonText}>Cadastrar fabricante</Text>
+            </TouchableOpacity>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhum fabricante cadastrado.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
