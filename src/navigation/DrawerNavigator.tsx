@@ -4,6 +4,7 @@ import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
+import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 
 
@@ -11,6 +12,7 @@ export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  Manufacturers: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -47,6 +49,14 @@ const DrawerNavigator = () => {
         options={{
           drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
           title: 'Prescrições',
+        }}
+      />
+      <Drawer.Screen
+        name="Manufacturers"
+        component={ManufacturersScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
+          title: 'Fabricantes',
         }}
       />
     </Drawer.Navigator>
