@@ -5,12 +5,14 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
+import VaccinesScreen from '../screens/VaccinesScreen';
 
 
 export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  Vaccines: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -47,6 +49,14 @@ const DrawerNavigator = () => {
         options={{
           drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
           title: 'Prescrições',
+        }}
+      />
+      <Drawer.Screen
+        name="Vaccines"
+        component={VaccinesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Vacinas',
         }}
       />
     </Drawer.Navigator>
