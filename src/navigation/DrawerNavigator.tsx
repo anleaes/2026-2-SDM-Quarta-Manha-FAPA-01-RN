@@ -8,6 +8,7 @@ import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
+import RecipesScreen from '../screens/RecipesScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 
 
@@ -15,6 +16,7 @@ export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  Recipes: undefined;
   Vaccines: undefined;
   CreateVaccine: undefined;
   Manufacturers: undefined;
@@ -55,6 +57,14 @@ const DrawerNavigator = () => {
         options={{
           drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
           title: 'Prescrições',
+        }}
+      />
+      <Drawer.Screen
+        name="Recipes"
+        component={RecipesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="receipt-outline" size={size} color={color} />,
+          title: 'Receitas',
         }}
       />
       <Drawer.Screen
