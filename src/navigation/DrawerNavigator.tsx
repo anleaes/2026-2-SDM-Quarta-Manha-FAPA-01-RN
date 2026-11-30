@@ -9,7 +9,6 @@ import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 
