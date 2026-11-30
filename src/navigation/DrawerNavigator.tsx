@@ -9,7 +9,6 @@ import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 
 export type DrawerParamList = {
@@ -94,11 +93,6 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
           title: 'Agendamentos',
         }}
-      />
-      <Drawer.Screen
-        name="CreateAppointment"
-        component={CreateAppointmentScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
       />
     </Drawer.Navigator>
   );
