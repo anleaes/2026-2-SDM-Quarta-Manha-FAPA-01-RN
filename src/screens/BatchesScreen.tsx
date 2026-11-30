@@ -1,7 +1,9 @@
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { API_URL, authHeaders } from '../api';
+import { DrawerScreenProps } from '@react-navigation/drawer';
+import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
 
 type Batch = {
@@ -18,7 +20,9 @@ type Vaccine = {
   name: string;
 };
 
-const BatchesScreen = () => {
+type Props = DrawerScreenProps<DrawerParamList, 'Batches'>;
+
+const BatchesScreen = ({ navigation }: Props) => {
   const [batches, setBatches] = useState<Batch[]>([]);
   const [vaccines, setVaccines] = useState<Vaccine[]>([]);
   const [loading, setLoading] = useState(true);
@@ -76,6 +80,11 @@ const BatchesScreen = () => {
           data={batches}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
+          ListHeaderComponent={
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('CreateBatch')}>
+              <Text style={styles.buttonText}>Cadastrar lote</Text>
+            </TouchableOpacity>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhum lote cadastrado.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
