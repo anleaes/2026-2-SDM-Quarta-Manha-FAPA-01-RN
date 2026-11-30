@@ -1,7 +1,9 @@
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { API_URL, authHeaders } from '../api';
+import { DrawerScreenProps } from '@react-navigation/drawer';
+import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
 
 type Recipe = {
@@ -15,7 +17,9 @@ type Recipe = {
   notes: string | null;
 };
 
-const RecipesScreen = () => {
+type Props = DrawerScreenProps<DrawerParamList, 'Recipes'>;
+
+const RecipesScreen = ({ navigation }: Props) => {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -67,6 +71,11 @@ const RecipesScreen = () => {
           data={recipes}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
+          ListHeaderComponent={
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('CreateRecipe')}>
+              <Text style={styles.buttonText}>Cadastrar receita</Text>
+            </TouchableOpacity>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma receita cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
