@@ -3,6 +3,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
 import BatchesScreen from '../screens/BatchesScreen';
+import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -19,6 +20,7 @@ export type DrawerParamList = {
   Vaccines: undefined;
   CreateVaccine: undefined;
   Batches: undefined;
+  CreateBatch: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
 };
@@ -79,6 +81,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="cube-outline" size={size} color={color} />,
           title: 'Lotes',
         }}
+      />
+      <Drawer.Screen
+        name="CreateBatch"
+        component={CreateBatchScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo lote' }}
       />
       <Drawer.Screen
         name="Manufacturers"
