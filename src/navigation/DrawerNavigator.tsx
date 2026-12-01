@@ -15,7 +15,8 @@ import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
-import VaccinationsScreen from '../screens/VaccinationsScreen';
+import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
+import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
 
 export type DrawerParamList = {
   Login: undefined;
@@ -32,6 +33,7 @@ export type DrawerParamList = {
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
   Vaccinations: undefined;
+  CreateVaccination: { vaccination?: Vaccination } | undefined; 
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -142,6 +144,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="shield-checkmark-outline" size={size} color={color} />,
           title: 'Vacinações',
         }}
+      />
+      <Drawer.Screen
+        name="CreateVaccination"
+        component={CreateVaccinationScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Vacinação' }}
       />
     </Drawer.Navigator>
   );
