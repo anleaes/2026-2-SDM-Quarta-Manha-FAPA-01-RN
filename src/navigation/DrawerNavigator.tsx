@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CertificatesScreen from '../screens/CertificatesScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
@@ -32,6 +32,7 @@ export type DrawerParamList = {
   Tutors: undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
+  Certificates: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -142,6 +143,14 @@ const DrawerNavigator = () => {
         name="CreateAppointment"
         component={CreateAppointmentScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
+      />
+      <Drawer.Screen
+        name="Certificates"
+        component={CertificatesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="ribbon-outline" size={size} color={color} />,
+          title: 'Certificados',
+        }}
       />
     </Drawer.Navigator>
   );
