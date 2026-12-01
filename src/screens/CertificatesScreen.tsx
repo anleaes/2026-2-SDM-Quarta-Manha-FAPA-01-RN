@@ -2,15 +2,15 @@ import { DrawerScreenProps } from '@react-navigation/drawer';
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
 import {
-    ActivityIndicator,
-    FlatList,
-    RefreshControl,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  Text,
+  View,
 } from 'react-native';
 import { API_URL, authHeaders } from '../api';
 import { DrawerParamList } from '../navigation/DrawerNavigator';
+import { colors, styles } from '../styles';
 
 export interface Certificate {
   id: number;
@@ -39,7 +39,7 @@ const CertificatesScreen: React.FC<Props> = () => {
       setError(null);
 
       const headers = await authHeaders();
-      const response = await fetch(`${API_URL}/certificates/`, {
+      const response = await fetch(`${API_URL}/certificados/`, {
         method: 'GET',
         headers,
       });
@@ -66,20 +66,22 @@ const CertificatesScreen: React.FC<Props> = () => {
 
   const renderItem = ({ item }: { item: Certificate }) => (
     <View style={styles.card}>
-      <Text style={styles.number}>Certificado #{item.number}</Text>
-      <Text style={styles.info}>Vacinação ID: {item.vaccination}</Text>
-      <Text style={styles.info}>Emissão: {item.issue_date}</Text>
-      <Text style={styles.info}>Válido até: {item.valid_until}</Text>
-      <Text style={styles.pdf}>
-        PDF: {item.pdf_file ? 'Disponível' : 'Não anexado'}
-      </Text>
+      <Text style={styles.cardTitle}>Certificado #{item.number}</Text>
+      <Text style={styles.cardText}>Vacinação ID: {item.vaccination}</Text>
+      <Text style={styles.cardText}>Emissão: {item.issue_date}</Text>
+      <Text style={styles.cardText}>Válido até: {item.valid_until}</Text>
+      <View style={styles.tag}>
+        <Text style={styles.tagText}>
+          PDF: {item.pdf_file ? 'Disponível' : 'Não anexado'}
+        </Text>
+      </View>
     </View>
   );
 
   if (loading && !refreshing) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#2340A8" />
+      <View style={styles.container}>
+        <ActivityIndicator size="large" color={colors.blue} />
       </View>
     );
   }
@@ -96,7 +98,7 @@ const CertificatesScreen: React.FC<Props> = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => fetchCertificates(true)}
-            colors={['#2340A8']}
+            colors={[colors.blue]}
           />
         }
         ListEmptyComponent={
@@ -104,73 +106,9 @@ const CertificatesScreen: React.FC<Props> = () => {
             <Text style={styles.empty}>Nenhum certificado encontrado.</Text>
           ) : undefined
         }
-        contentContainerStyle={
-          certificates.length === 0 ? styles.emptyContainer : styles.listContent
-        }
       />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F7FB',
-  },
-  centered: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F5F7FB',
-  },
-  listContent: {
-    padding: 16,
-    gap: 12,
-  },
-  emptyContainer: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  number: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1E293B',
-    marginBottom: 6,
-  },
-  info: {
-    fontSize: 14,
-    color: '#334155',
-    marginBottom: 3,
-  },
-  pdf: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#2340A8',
-    marginTop: 4,
-  },
-  error: {
-    color: '#B91C1C',
-    backgroundColor: '#FEE2E2',
-    padding: 12,
-    margin: 16,
-    marginBottom: 0,
-    borderRadius: 8,
-    fontSize: 14,
-  },
-  empty: {
-    fontSize: 15,
-    color: '#64748B',
-    textAlign: 'center',
-  },
-});
 
 export default CertificatesScreen;
