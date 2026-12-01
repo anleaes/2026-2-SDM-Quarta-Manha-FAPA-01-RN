@@ -7,6 +7,7 @@ import BatchesScreen from '../screens/BatchesScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -21,6 +22,7 @@ export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  CreatePrescription: undefined;
   Recipes: undefined;
   CreateRecipe: undefined;
   Vaccines: undefined;
@@ -69,6 +71,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
           title: 'Prescrições',
         }}
+      />
+      <Drawer.Screen
+        name="CreatePrescription"
+        component={CreatePrescriptionScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova prescrição' }}
       />
       <Drawer.Screen
         name="Recipes"
