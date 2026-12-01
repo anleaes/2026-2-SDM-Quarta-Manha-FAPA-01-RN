@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import BatchesScreen from '../screens/BatchesScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -17,6 +18,7 @@ export type DrawerParamList = {
   Prescriptions: undefined;
   Vaccines: undefined;
   CreateVaccine: undefined;
+  Batches: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
 };
@@ -69,6 +71,14 @@ const DrawerNavigator = () => {
         name="CreateVaccine"
         component={CreateVaccineScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Nova vacina' }}
+      />
+      <Drawer.Screen
+        name="Batches"
+        component={BatchesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="cube-outline" size={size} color={color} />,
+          title: 'Lotes',
+        }}
       />
       <Drawer.Screen
         name="Manufacturers"
