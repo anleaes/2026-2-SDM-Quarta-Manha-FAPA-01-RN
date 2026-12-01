@@ -2,19 +2,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
+import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
-import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
 import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
 
@@ -22,6 +24,7 @@ export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  CreatePrescription: undefined;
   Recipes: undefined;
   CreateRecipe: undefined;
   Vaccines: undefined;
@@ -30,6 +33,7 @@ export type DrawerParamList = {
   CreateBatch: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
+  Tutors: undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
   Species: undefined;
@@ -71,6 +75,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
           title: 'Prescrições',
         }}
+      />
+      <Drawer.Screen
+        name="CreatePrescription"
+        component={CreatePrescriptionScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova prescrição' }}
       />
       <Drawer.Screen
         name="Recipes"
@@ -123,6 +132,14 @@ const DrawerNavigator = () => {
         name="CreateManufacturer"
         component={CreateManufacturerScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Novo fabricante' }}
+      />
+      <Drawer.Screen
+        name="Tutors"
+        component={TutorsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Tutores',
+        }}
       />
       <Drawer.Screen
         name="Appointments"
