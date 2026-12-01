@@ -2,19 +2,20 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
-import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 
 export type DrawerParamList = {
   Login: undefined;
@@ -28,6 +29,7 @@ export type DrawerParamList = {
   CreateBatch: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
+  Tutors: undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
 };
@@ -119,6 +121,14 @@ const DrawerNavigator = () => {
         name="CreateManufacturer"
         component={CreateManufacturerScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Novo fabricante' }}
+      />
+      <Drawer.Screen
+        name="Tutors"
+        component={TutorsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Tutores',
+        }}
       />
       <Drawer.Screen
         name="Appointments"
