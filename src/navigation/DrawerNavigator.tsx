@@ -2,7 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
@@ -28,6 +30,8 @@ export type DrawerParamList = {
   Manufacturers: undefined;
   CreateManufacturer: undefined;
   Tutors: undefined;
+  Appointments: undefined;
+  CreateAppointment: { appointment?: Appointment } | undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -125,6 +129,19 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
           title: 'Tutores',
         }}
+      />
+      <Drawer.Screen
+        name="Appointments"
+        component={AppointmentsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
+          title: 'Agendamentos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateAppointment"
+        component={CreateAppointmentScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
       />
     </Drawer.Navigator>
   );
