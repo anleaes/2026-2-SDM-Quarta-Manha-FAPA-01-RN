@@ -62,6 +62,13 @@ const PersonsScreen = ({ navigation }: Props) => {
       <Text style={styles.cardText}>E-mail: {item.email}</Text>
 
       <View style={styles.row}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('CreatePerson', { person: item })}
+        >
+          <Text style={styles.buttonText}>Editar</Text>
+        </TouchableOpacity>
+
         <TouchableOpacity style={styles.buttonDanger} onPress={() => handleDelete(item.id)}>
           <Text style={styles.buttonText}>Excluir</Text>
         </TouchableOpacity>
@@ -79,7 +86,17 @@ const PersonsScreen = ({ navigation }: Props) => {
           data={persons}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
-          ListHeaderComponent={<>{error ? <Text style={styles.error}>{error}</Text> : null}</>}
+          ListHeaderComponent={
+            <>
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => navigation.navigate('CreatePerson', { person: undefined })}
+              >
+                <Text style={styles.buttonText}>Nova pessoa</Text>
+              </TouchableOpacity>
+              {error ? <Text style={styles.error}>{error}</Text> : null}
+            </>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma pessoa cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
