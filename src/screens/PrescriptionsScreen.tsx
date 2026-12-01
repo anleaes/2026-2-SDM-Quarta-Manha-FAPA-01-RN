@@ -110,6 +110,11 @@ const PrescriptionsScreen = ({ navigation }: Props) => {
           data={prescriptions}
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderItem}
+          ListHeaderComponent={
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('CreatePrescription')}>
+              <Text style={styles.buttonText}>Cadastrar prescrição</Text>
+            </TouchableOpacity>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma prescrição cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
