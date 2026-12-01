@@ -8,7 +8,6 @@ import { DrawerParamList } from '../navigation/DrawerNavigator';
 import { colors, styles } from '../styles';
 import { formatDateTime } from './AppointmentsScreen';
 
-// Esta tela cria E edita: sem parâmetro cria (POST), com vaccination edita (PUT).
 type Props = DrawerScreenProps<DrawerParamList, 'CreateVaccination'>;
 
 type Batch = {
@@ -61,12 +60,10 @@ const CreateVaccinationScreen = ({ route, navigation }: Props) => {
     } else {
       setError('Não foi possível carregar os atendimentos e lotes.');
     }
-    // Animais e vacinas servem só para mostrar nomes nos Pickers.
     if (resAnimals?.ok) setAnimals(await resAnimals.json());
     if (resVaccines?.ok) setVaccines(await resVaccines.json());
   }, []);
 
-  // Toda vez que a tela abre: preenche com a vacinação (editar) ou limpa (criar).
   useFocusEffect(
     useCallback(() => {
       setAppointment(vaccination?.appointment ?? 0);
@@ -80,13 +77,11 @@ const CreateVaccinationScreen = ({ route, navigation }: Props) => {
     }, [vaccination, fetchOptions])
   );
 
-  // Texto do Picker de atendimento: 'Rex - 14/11/2026 10:30'
   const appointmentLabel = (item: Appointment) => {
     const animal = animals.find(a => a.id === item.animal);
     return `${animal?.name ?? `Animal ${item.animal}`} - ${formatDateTime(item.scheduled_at)}`;
   };
 
-  // Texto do Picker de lote: 'Lote L123 - V10'
   const batchLabel = (item: Batch) => {
     const vaccine = vaccines.find(v => v.id === item.vaccine);
     return `Lote ${item.number} - ${vaccine?.name ?? `Vacina ${item.vaccine}`}`;
@@ -106,7 +101,6 @@ const CreateVaccinationScreen = ({ route, navigation }: Props) => {
     const response = await fetch(url, {
       method: isEdit ? 'PUT' : 'POST',
       headers: { ...authHeaders(), 'Content-Type': 'application/json' },
-      // applied_at não vai: é read_only no serializer e quem define é o servidor.
       body: JSON.stringify({
         appointment,
         batch,
@@ -121,7 +115,6 @@ const CreateVaccinationScreen = ({ route, navigation }: Props) => {
     if (response?.ok) {
       navigation.navigate('Vaccinations');
     } else if (response?.status === 400) {
-      // Mostra a primeira mensagem que a API devolveu (campo inválido, lote vencido, sem estoque...).
       const errors = await response.json().catch(() => null);
       const first = errors ? Object.values(errors)[0] : null;
       setError(Array.isArray(first) ? String(first[0]) : typeof first === 'string' ? first
