@@ -157,6 +157,12 @@ const VaccinationsScreen = ({ navigation }: Props) => {
               <Text style={styles.buttonText}>Emitir certificado</Text>
             </TouchableOpacity>
           )}
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => navigation.navigate('CreateVaccination', { vaccination: item })}
+          >
+            <Text style={styles.buttonText}>Editar</Text>
+          </TouchableOpacity>
           <TouchableOpacity style={styles.buttonDanger} onPress={() => handleDelete(item.id)}>
             <Text style={styles.buttonText}>Excluir</Text>
           </TouchableOpacity>
@@ -175,7 +181,18 @@ const VaccinationsScreen = ({ navigation }: Props) => {
           data={vaccinations}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
-          ListHeaderComponent={<>{error ? <Text style={styles.error}>{error}</Text> : null}</>}
+          ListHeaderComponent={
+            <>
+              {}
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => navigation.navigate('CreateVaccination', { vaccination: undefined })}
+              >
+                <Text style={styles.buttonText}>Nova vacinação</Text>
+              </TouchableOpacity>
+              {error ? <Text style={styles.error}>{error}</Text> : null}
+            </>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma vacinação cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
