@@ -5,15 +5,15 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import BatchesScreen from '../screens/BatchesScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-
 
 export type DrawerParamList = {
   Login: undefined;
@@ -27,6 +27,7 @@ export type DrawerParamList = {
   CreateBatch: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
+  Tutors: undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -116,6 +117,14 @@ const DrawerNavigator = () => {
         name="CreateManufacturer"
         component={CreateManufacturerScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Novo fabricante' }}
+      />
+      <Drawer.Screen
+        name="Tutors"
+        component={TutorsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Tutores',
+        }}
       />
     </Drawer.Navigator>
   );
