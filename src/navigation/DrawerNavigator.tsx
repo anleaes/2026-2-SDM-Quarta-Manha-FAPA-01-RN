@@ -1,23 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import AnimalsScreen from '../screens/AnimalsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CreateAnimalScreen from '../screens/CreateAnimalScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
-
 
 export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
+  Animals: undefined;
+  CreateAnimal: undefined;
   Prescriptions: undefined;
   Recipes: undefined;
   CreateRecipe: undefined;
@@ -56,6 +58,19 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+      <Drawer.Screen
+        name="Animals"
+        component={AnimalsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="paw-outline" size={size} color={color} />,
+          title: 'Animais',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateAnimal"
+        component={CreateAnimalScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Cadastrar animal' }}
       />
       <Drawer.Screen
         name="Prescriptions"
