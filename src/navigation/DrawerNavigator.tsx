@@ -1,12 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
+import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import BatchesScreen from '../screens/BatchesScreen';
+import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
+import RecipesScreen from '../screens/RecipesScreen';
 import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 
@@ -14,8 +19,12 @@ export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
   Prescriptions: undefined;
+  Recipes: undefined;
+  CreateRecipe: undefined;
   Vaccines: undefined;
   CreateVaccine: undefined;
+  Batches: undefined;
+  CreateBatch: undefined;
   Manufacturers: undefined;
   CreateManufacturer: undefined;
   Tutors: undefined;
@@ -58,6 +67,19 @@ const DrawerNavigator = () => {
         }}
       />
       <Drawer.Screen
+        name="Recipes"
+        component={RecipesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="receipt-outline" size={size} color={color} />,
+          title: 'Receitas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateRecipe"
+        component={CreateRecipeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova receita' }}
+      />
+      <Drawer.Screen
         name="Vaccines"
         component={VaccinesScreen}
         options={{
@@ -69,6 +91,19 @@ const DrawerNavigator = () => {
         name="CreateVaccine"
         component={CreateVaccineScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Nova vacina' }}
+      />
+      <Drawer.Screen
+        name="Batches"
+        component={BatchesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="cube-outline" size={size} color={color} />,
+          title: 'Lotes',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateBatch"
+        component={CreateBatchScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo lote' }}
       />
       <Drawer.Screen
         name="Manufacturers"
