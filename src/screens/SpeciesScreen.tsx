@@ -8,7 +8,6 @@ import { colors, styles } from '../styles';
 
 type Props = DrawerScreenProps<DrawerParamList, 'Species'>;
 
-// Mesmos campos do model Species. O ManyToMany vaccine chega como lista de ids: [1, 3].
 export type Species = {
   id: number;
   vaccine: number[];
@@ -91,7 +90,17 @@ const SpeciesScreen = ({ navigation }: Props) => {
           );
         })}
       </View>
-
+      <View style={styles.row}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('CreateSpecies', { species: item })}
+        >
+          <Text style={styles.buttonText}>Editar</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.buttonDanger} onPress={() => handleDelete(item.id)}>
+          <Text style={styles.buttonText}>Excluir</Text>
+        </TouchableOpacity>
+      </View>
       <View style={styles.row}>
         <TouchableOpacity style={styles.buttonDanger} onPress={() => handleDelete(item.id)}>
           <Text style={styles.buttonText}>Excluir</Text>
@@ -110,7 +119,18 @@ const SpeciesScreen = ({ navigation }: Props) => {
           data={species}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
-          ListHeaderComponent={<>{error ? <Text style={styles.error}>{error}</Text> : null}</>}
+          ListHeaderComponent={
+            <>
+              {}
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => navigation.navigate('CreateSpecies', { species: undefined })}
+              >
+                <Text style={styles.buttonText}>Nova espécie</Text>
+              </TouchableOpacity>
+              {error ? <Text style={styles.error}>{error}</Text> : null}
+            </>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma espécie cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
