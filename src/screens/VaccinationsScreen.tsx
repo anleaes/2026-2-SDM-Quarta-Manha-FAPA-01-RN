@@ -9,7 +9,6 @@ import { formatDateTime } from './AppointmentsScreen';
 
 type Props = DrawerScreenProps<DrawerParamList, 'Vaccinations'>;
 
-// Mesmos campos do model Vaccination.
 export type Vaccination = {
   id: number;
   batch: number;
@@ -50,7 +49,6 @@ type Certificate = {
   vaccination: number;
 };
 
-// '2027-01-15' -> '15/01/2027'
 const formatDate = (value: string) => value.split('-').reverse().join('/');
 
 const VaccinationsScreen = ({ navigation }: Props) => {
@@ -63,7 +61,6 @@ const VaccinationsScreen = ({ navigation }: Props) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Busca uma lista na API; se der erro devolve lista vazia (o card mostra o id no lugar do nome).
   const getList = async (path: string) => {
     const response = await fetch(`${API_URL}${path}`, { headers: authHeaders() }).catch(() => null);
     return response?.ok ? await response.json() : [];
@@ -102,7 +99,6 @@ const VaccinationsScreen = ({ navigation }: Props) => {
     }).catch(() => null);
 
     if (response?.ok) {
-      // Recarrega só os certificados para a etiqueta aparecer no card.
       setCertificates(await getList('/certificados/'));
     } else {
       setError('Não foi possível emitir o certificado.');
@@ -183,7 +179,6 @@ const VaccinationsScreen = ({ navigation }: Props) => {
           renderItem={renderItem}
           ListHeaderComponent={
             <>
-              {}
               <TouchableOpacity
                 style={styles.button}
                 onPress={() => navigation.navigate('CreateVaccination', { vaccination: undefined })}
