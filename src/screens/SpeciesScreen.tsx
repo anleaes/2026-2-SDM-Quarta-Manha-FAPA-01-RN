@@ -105,7 +105,6 @@ const SpeciesScreen = ({ navigation }: Props) => {
           renderItem={renderItem}
           ListHeaderComponent={
             <>
-              { }
               <TouchableOpacity
                 style={styles.button}
                 onPress={() => navigation.navigate('CreateSpecies', { species: undefined })}
