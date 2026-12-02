@@ -10,8 +10,7 @@ type Props = DrawerScreenProps<DrawerParamList, 'Animals'>;
 
 type SpeciesItem = {
   id: number;
-  name?: string;
-  nome?: string;
+  name: string;
 };
 
 type TutorItem = {
@@ -23,7 +22,6 @@ type Animal = {
   id: number;
   name: string;
   species?: number | null;
-  birth_date?: string | null;
   age?: number | null;
   sex?: string | null;
   weight_kg?: number | string | null;
@@ -37,7 +35,10 @@ const resolvePhotoUrl = (photo?: string | null) => {
   if (photo.startsWith('http://') || photo.startsWith('https://')) {
     return photo;
   }
-  const base = API_URL.replace(/\/+$/, '');
+  let base = API_URL;
+  while (base.endsWith('/')) {
+    base = base.slice(0, -1);
+  }
   const path = photo.startsWith('/') ? photo : `/${photo}`;
   return `${base}${path}`;
 };
@@ -48,25 +49,9 @@ const formatSex = (sex?: string | null) => {
   return sex || '-';
 };
 
-const formatAge = (animal: Animal) => {
-  let years = animal.age;
-  if ((years === undefined || years === null) && animal.birth_date) {
-    const parts = animal.birth_date.split('T')[0].split('-');
-    if (parts.length === 3) {
-      const birthYear = Number(parts[0]);
-      const birthMonth = Number(parts[1]);
-      const birthDay = Number(parts[2]);
-      const now = new Date();
-      let diff = now.getFullYear() - birthYear;
-      const monthDiff = now.getMonth() + 1 - birthMonth;
-      if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birthDay)) {
-        diff -= 1;
-      }
-      years = diff;
-    }
-  }
-  if (years === undefined || years === null) return '-';
-  return `${years} ${years === 1 ? 'ano' : 'anos'}`;
+const formatAge = (age?: number | null) => {
+  if (age === undefined || age === null) return '-';
+  return `${age} ${age === 1 ? 'ano' : 'anos'}`;
 };
 
 const AnimalsScreen = ({ navigation }: Props) => {
@@ -120,7 +105,7 @@ const AnimalsScreen = ({ navigation }: Props) => {
   const renderItem = ({ item }: { item: Animal }) => {
     const tutor = tutors.find((t) => t.id === item.tutor);
     const species = speciesList.find((s) => s.id === item.species);
-    const speciesName = species?.name || species?.nome || 'Não informada';
+    const speciesName = species ? species.name : 'Não informada';
     const photoUrl = resolvePhotoUrl(item.photo);
 
     return (
@@ -137,7 +122,7 @@ const AnimalsScreen = ({ navigation }: Props) => {
         <Text style={styles.cardText}>Tutor: {tutor ? tutor.name : '-'}</Text>
         <Text style={styles.cardText}>Espécie: {speciesName}</Text>
         <Text style={styles.cardText}>Sexo: {formatSex(item.sex)}</Text>
-        <Text style={styles.cardText}>Idade: {formatAge(item)}</Text>
+        <Text style={styles.cardText}>Idade: {formatAge(item.age)}</Text>
         {item.weight_kg !== null && item.weight_kg !== undefined && item.weight_kg !== '' ? (
           <Text style={styles.cardText}>Peso: {String(item.weight_kg).replace('.', ',')} kg</Text>
         ) : null}
