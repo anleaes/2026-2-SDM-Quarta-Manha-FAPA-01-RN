@@ -17,6 +17,7 @@ import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
 import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
+import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
 import PersonsScreen, { Person } from '../screens/PersonsScreen';
 import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
@@ -38,6 +39,7 @@ export type DrawerParamList = {
   Tutors: undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
+  Species: undefined;
   Persons: undefined;
   CreatePerson: { person?: Person } | undefined;
   Vaccinations: undefined;
@@ -183,6 +185,14 @@ const DrawerNavigator = () => {
         name="CreateVaccination"
         component={CreateVaccinationScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Vacinação' }}
+      />
+      <Drawer.Screen
+        name="Species"
+        component={SpeciesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="paw-outline" size={size} color={color} />,
+          title: 'Espécies',
+        }}
       />
     </Drawer.Navigator>
   );
