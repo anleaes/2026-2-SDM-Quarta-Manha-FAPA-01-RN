@@ -20,8 +20,7 @@ type Props = DrawerScreenProps<DrawerParamList, 'CreateAnimal'>;
 
 type SpeciesOption = {
   id: number;
-  name?: string;
-  nome?: string;
+  name: string;
 };
 
 type Tutor = {
@@ -118,60 +117,52 @@ const CreateAnimalScreen = ({ navigation }: Props) => {
     const normalizedWeight = weightKg.trim().replace(',', '.');
     const parsedWeight = Number(normalizedWeight);
 
-    if (!name.trim() || !species || !isValidDate(birthDate) || !normalizedWeight || Number.isNaN(parsedWeight) || parsedWeight <= 0) {
-      setError('Preencha nome, espécie, data (AAAA-MM-DD) e peso válido.');
+    if (
+      !name.trim() ||
+      !species ||
+      !tutor ||
+      !isValidDate(birthDate) ||
+      !normalizedWeight ||
+      Number.isNaN(parsedWeight) ||
+      parsedWeight <= 0
+    ) {
+      setError('Preencha nome, espécie, tutor, data (AAAA-MM-DD) e peso válido.');
       return;
     }
 
     setError('');
     setSaving(true);
 
-    let body: BodyInit;
-    const headers: Record<string, string> = { ...authHeaders() };
+    const data = new FormData();
+    data.append('name', name.trim());
+    data.append('species', String(species));
+    data.append('tutor', String(tutor));
+    data.append('birth_date', birthDate.trim());
+    data.append('sex', sex);
+    data.append('weight_kg', String(parsedWeight));
+
+    if (microchip.trim()) {
+      data.append('microchip', microchip.trim());
+    }
 
     if (photo) {
-      const formData = new FormData();
       const fileName = photo.fileName || `animal_${Date.now()}.jpg`;
       const mimeType = photo.mimeType || 'image/jpeg';
-
-      formData.append('name', name.trim());
-      formData.append('species', String(species));
-      formData.append('birth_date', birthDate.trim());
-      formData.append('sex', sex);
-      formData.append('weight_kg', String(parsedWeight));
-      if (microchip.trim()) formData.append('microchip', microchip.trim());
-      if (tutor) formData.append('tutor', String(tutor));
-
       if (photo.file) {
-        formData.append('photo', photo.file, fileName);
+        data.append('photo', photo.file, fileName);
       } else {
-        formData.append('photo', {
+        data.append('photo', {
           uri: photo.uri,
           name: fileName,
           type: mimeType,
         } as unknown as Blob);
       }
-
-      delete headers['Content-Type'];
-      delete headers['content-type'];
-      body = formData;
-    } else {
-      headers['Content-Type'] = 'application/json';
-      body = JSON.stringify({
-        name: name.trim(),
-        species,
-        birth_date: birthDate.trim(),
-        sex,
-        weight_kg: parsedWeight,
-        microchip: microchip.trim() || null,
-        tutor: tutor || null,
-      });
     }
 
     const response = await fetch(`${API_URL}/animais/`, {
       method: 'POST',
-      headers,
-      body,
+      headers: authHeaders(),
+      body: data,
     }).catch(() => null);
 
     setSaving(false);
@@ -188,13 +179,18 @@ const CreateAnimalScreen = ({ navigation }: Props) => {
       <ScrollView contentContainerStyle={{ paddingBottom: 20 }} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Novo animal</Text>
 
-        <Text style={styles.label}>Nome</Text>
-        <TextInput
-          value={name}
-          onChangeText={setName}
+        <Text style={styles.label}>Tutor</Text>
+        <Picker
+          selectedValue={tutor}
+          onValueChange={(value) => setTutor(Number(value))}
+          enabled={!saving}
           style={styles.input}
-          editable={!saving}
-        />
+        >
+          <Picker.Item label="Selecione um tutor" value={0} />
+          {tutors.map((itemTutor) => (
+            <Picker.Item key={itemTutor.id} label={itemTutor.name} value={itemTutor.id} />
+          ))}
+        </Picker>
 
         <Text style={styles.label}>Espécie</Text>
         <Picker
@@ -205,13 +201,17 @@ const CreateAnimalScreen = ({ navigation }: Props) => {
         >
           <Picker.Item label="Selecione uma espécie" value={0} />
           {speciesList.map((item) => (
-            <Picker.Item
-              key={item.id}
-              label={item.name ?? item.nome ?? `Espécie ${item.id}`}
-              value={item.id}
-            />
+            <Picker.Item key={item.id} label={item.name} value={item.id} />
           ))}
         </Picker>
+
+        <Text style={styles.label}>Nome</Text>
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          style={styles.input}
+          editable={!saving}
+        />
 
         <Text style={styles.label}>Data de nascimento (AAAA-MM-DD)</Text>
         <TextInput
@@ -249,19 +249,6 @@ const CreateAnimalScreen = ({ navigation }: Props) => {
           style={styles.input}
           editable={!saving}
         />
-
-        <Text style={styles.label}>Tutor</Text>
-        <Picker
-          selectedValue={tutor}
-          onValueChange={(value) => setTutor(Number(value))}
-          enabled={!saving}
-          style={styles.input}
-        >
-          <Picker.Item label="Selecione um tutor" value={0} />
-          {tutors.map((itemTutor) => (
-            <Picker.Item key={itemTutor.id} label={itemTutor.name} value={itemTutor.id} />
-          ))}
-        </Picker>
 
         <View style={styles.row}>
           <TouchableOpacity style={styles.button} onPress={handlePickFromLibrary} disabled={saving}>
