@@ -8,7 +8,6 @@ import { colors, styles } from '../styles';
 
 type Props = DrawerScreenProps<DrawerParamList, 'Species'>;
 
-// Mesmos campos do model Species. O ManyToMany vaccine chega como lista de ids: [1, 3].
 export type Species = {
   id: number;
   vaccine: number[];
@@ -74,7 +73,6 @@ const SpeciesScreen = ({ navigation }: Props) => {
       <Text style={styles.cardText}>{item.description}</Text>
       <Text style={styles.cardText}>Expectativa de vida: {item.average_lifespan_years} anos</Text>
       <Text style={styles.cardText}>{item.is_active ? 'Ativa' : 'Inativa'}</Text>
-
       <Text style={styles.cardText}>
         Vacinas: {item.vaccine.length
           ? item.vaccine.map(id => vaccines.find(v => v.id === id)?.name ?? `Vacina ${id}`).join(', ')
@@ -82,17 +80,12 @@ const SpeciesScreen = ({ navigation }: Props) => {
       </Text>
 
       <View style={styles.row}>
-        {item.vaccine.map(vaccineId => {
-          const vaccine = vaccines.find(v => v.id === vaccineId);
-          return (
-            <View key={vaccineId} style={styles.tag}>
-              <Text style={styles.tagText}>{vaccine?.name ?? `Vacina ${vaccineId}`}</Text>
-            </View>
-          );
-        })}
-      </View>
-
-      <View style={styles.row}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('CreateSpecies', { species: item })}
+        >
+          <Text style={styles.buttonText}>Editar</Text>
+        </TouchableOpacity>
         <TouchableOpacity style={styles.buttonDanger} onPress={() => handleDelete(item.id)}>
           <Text style={styles.buttonText}>Excluir</Text>
         </TouchableOpacity>
@@ -110,7 +103,17 @@ const SpeciesScreen = ({ navigation }: Props) => {
           data={species}
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
-          ListHeaderComponent={<>{error ? <Text style={styles.error}>{error}</Text> : null}</>}
+          ListHeaderComponent={
+            <>
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => navigation.navigate('CreateSpecies', { species: undefined })}
+              >
+                <Text style={styles.buttonText}>Nova espécie</Text>
+              </TouchableOpacity>
+              {error ? <Text style={styles.error}>{error}</Text> : null}
+            </>
+          }
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma espécie cadastrada.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
         />
