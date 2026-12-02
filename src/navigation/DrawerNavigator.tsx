@@ -19,6 +19,10 @@ import TutorsScreen from '../screens/TutorsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
 import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
+import PersonsScreen, { Person } from '../screens/PersonsScreen';
+import CreatePersonScreen from '../screens/CreatePersonScreen';
+import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
+import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
 
 export type DrawerParamList = {
   Login: undefined;
@@ -38,6 +42,10 @@ export type DrawerParamList = {
   CreateAppointment: { appointment?: Appointment } | undefined;
   Species: undefined;
   CreateSpecies: { species?: Species } | undefined;
+  Persons: undefined;
+  CreatePerson: { person?: Person } | undefined;
+  Vaccinations: undefined;
+  CreateVaccination: { vaccination?: Vaccination } | undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -153,6 +161,32 @@ const DrawerNavigator = () => {
         name="CreateAppointment"
         component={CreateAppointmentScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
+      />
+      <Drawer.Screen
+        name="Persons"
+        component={PersonsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Pessoas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePerson"
+        component={CreatePersonScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Pessoa' }}
+      />
+      <Drawer.Screen
+        name="Vaccinations"
+        component={VaccinationsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="shield-checkmark-outline" size={size} color={color} />,
+          title: 'Vacinações',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateVaccination"
+        component={CreateVaccinationScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Vacinação' }}
       />
       <Drawer.Screen
         name="Species"
