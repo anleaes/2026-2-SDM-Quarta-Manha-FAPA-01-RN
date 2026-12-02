@@ -4,26 +4,27 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import AnimalsScreen from '../screens/AnimalsScreen';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CertificatesScreen from '../screens/CertificatesScreen';
 import CreateAnimalScreen from '../screens/CreateAnimalScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
+import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
+import PersonsScreen, { Person } from '../screens/PersonsScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import TutorsScreen from '../screens/TutorsScreen';
-import VaccinesScreen from '../screens/VaccinesScreen';
 import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
-import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
-import PersonsScreen, { Person } from '../screens/PersonsScreen';
-import CreatePersonScreen from '../screens/CreatePersonScreen';
-import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
+import TutorsScreen from '../screens/TutorsScreen';
 import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
+import VaccinesScreen from '../screens/VaccinesScreen';
 
 export type DrawerParamList = {
   Login: undefined;
@@ -43,6 +44,7 @@ export type DrawerParamList = {
   Tutors: undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
+  Certificates: undefined;
   Species: undefined;
   CreateSpecies: { species?: Species } | undefined;
   Persons: undefined;
@@ -177,6 +179,14 @@ const DrawerNavigator = () => {
         name="CreateAppointment"
         component={CreateAppointmentScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
+      />
+      <Drawer.Screen
+        name="Certificates"
+        component={CertificatesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="ribbon-outline" size={size} color={color} />,
+          title: 'Certificados',
+        }}
       />
       <Drawer.Screen
         name="Persons"
