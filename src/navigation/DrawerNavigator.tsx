@@ -4,19 +4,22 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
 import CertificatesScreen from '../screens/CertificatesScreen';
-import CreateAnimalScreen from '../screens/CreateAnimalScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
 import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
+import PersonsScreen, { Person } from '../screens/PersonsScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
+import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
 import TutorsScreen from '../screens/TutorsScreen';
 import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
@@ -38,7 +41,10 @@ export type DrawerParamList = {
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
   Certificates: undefined;
-  CreateAnimal: undefined;
+  Species: undefined;
+  CreateSpecies: { species?: Species } | undefined;
+  Persons: undefined;
+  CreatePerson: { person?: Person } | undefined;
   Vaccinations: undefined;
   CreateVaccination: { vaccination?: Vaccination } | undefined;
 };
@@ -166,9 +172,17 @@ const DrawerNavigator = () => {
         }}
       />
       <Drawer.Screen
-        name="CreateAnimal"
-        component={CreateAnimalScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo animal' }}
+        name="Persons"
+        component={PersonsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Pessoas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePerson"
+        component={CreatePersonScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Pessoa' }}
       />
       <Drawer.Screen
         name="Vaccinations"
@@ -182,6 +196,19 @@ const DrawerNavigator = () => {
         name="CreateVaccination"
         component={CreateVaccinationScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Vacinação' }}
+      />
+      <Drawer.Screen
+        name="Species"
+        component={SpeciesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="paw-outline" size={size} color={color} />,
+          title: 'Espécies',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateSpecies"
+        component={CreateSpeciesScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Espécie' }}
       />
     </Drawer.Navigator>
   );
