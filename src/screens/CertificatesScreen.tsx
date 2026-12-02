@@ -15,53 +15,105 @@ type Certificate = {
   valid_until: string;
   pdf_file?: string | null;
   vaccination: number;
-  animal_name?: string;
-  vaccine_name?: string;
 };
 
-const formatDate = (dateStr?: string | null) => {
-  if (!dateStr) return '';
-  const parts = dateStr.split('T')[0].split('-');
-  if (parts.length !== 3) return dateStr;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+type Vaccination = {
+  id: number;
+  batch: number;
+  appointment: number;
+};
+
+type Batch = {
+  id: number;
+  number: string;
+  vaccine: number;
+};
+
+type Vaccine = {
+  id: number;
+  name: string;
+};
+
+type Appointment = {
+  id: number;
+  animal: number;
+};
+
+type Animal = {
+  id: number;
+  name: string;
+};
+
+const formatDate = (value?: string | null) => {
+  if (!value) return '-';
+  return value.split('T')[0].split('-').reverse().join('/');
 };
 
 const CertificatesScreen = ({ navigation }: Props) => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [vaccinations, setVaccinations] = useState<Vaccination[]>([]);
+  const [batches, setBatches] = useState<Batch[]>([]);
+  const [vaccines, setVaccines] = useState<Vaccine[]>([]);
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [animals, setAnimals] = useState<Animal[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchCertificates = async () => {
-    setLoading(true);
-    const response = await fetch(`${API_URL}/certificados/`, { headers: authHeaders() });
-    const data = await response.json();
-    setCertificates(data);
-    setLoading(false);
+  const getList = async (path: string) => {
+    const response = await fetch(`${API_URL}${path}`, { headers: authHeaders() }).catch(() => null);
+    return response?.ok ? await response.json() : [];
   };
+
+  const fetchCertificates = useCallback(async () => {
+    setLoading(true);
+    setCertificates(await getList('/certificados/'));
+    setVaccinations(await getList('/vacinacoes/'));
+    setBatches(await getList('/lotes/'));
+    setVaccines(await getList('/vacinas/'));
+    setAppointments(await getList('/agendamentos/'));
+    setAnimals(await getList('/animais/'));
+    setLoading(false);
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
       fetchCertificates();
-    }, [])
+    }, [fetchCertificates])
   );
 
-  const renderItem = ({ item }: { item: Certificate }) => (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>{item.number}</Text>
-      <Text style={styles.cardText}>
-        Animal: {item.animal_name || `Vacinação #${item.vaccination}`}
-      </Text>
-      <Text style={styles.cardText}>
-        Vacina: {item.vaccine_name || '-'}
-      </Text>
-      <Text style={styles.cardText}>Emissão: {formatDate(item.issue_date)}</Text>
-      <Text style={styles.cardText}>Validade: {formatDate(item.valid_until)}</Text>
-      <View style={styles.tag}>
-        <Text style={styles.tagText}>
-          PDF: {item.pdf_file ? 'Disponível' : 'Não anexado'}
-        </Text>
+  const renderItem = ({ item }: { item: Certificate }) => {
+    const vaccination = vaccinations.find(v => v.id === item.vaccination);
+    const batch = batches.find(b => b.id === vaccination?.batch);
+    const vaccine = vaccines.find(v => v.id === batch?.vaccine);
+    const appointment = appointments.find(a => a.id === vaccination?.appointment);
+    const animal = animals.find(a => a.id === appointment?.animal);
+
+    const animalLabel = animal?.name
+      ? animal.name
+      : appointment?.animal
+      ? `Animal ${appointment.animal}`
+      : `Vacinação ${item.vaccination}`;
+
+    const vaccineLabel = vaccine?.name
+      ? vaccine.name
+      : batch?.vaccine
+      ? `Vacina ${batch.vaccine}`
+      : '-';
+
+    return (
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>{item.number}</Text>
+        <Text style={styles.cardText}>Animal: {animalLabel}</Text>
+        <Text style={styles.cardText}>Vacina: {vaccineLabel}</Text>
+        <Text style={styles.cardText}>Emissão: {formatDate(item.issue_date)}</Text>
+        <Text style={styles.cardText}>Validade: {formatDate(item.valid_until)}</Text>
+        <View style={styles.tag}>
+          <Text style={styles.tagText}>
+            PDF: {item.pdf_file ? 'Disponível' : 'Não anexado'}
+          </Text>
+        </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -71,7 +123,7 @@ const CertificatesScreen = ({ navigation }: Props) => {
       ) : (
         <FlatList
           data={certificates}
-          keyExtractor={(item) => item.id.toString()}
+          keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum certificado cadastrado.</Text>}
           contentContainerStyle={{ paddingBottom: 20 }}
