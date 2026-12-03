@@ -203,11 +203,6 @@ const DrawerNavigator = () => {
         }}
       />
       <Drawer.Screen
-        name="CreatePerson"
-        component={CreatePersonScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Pessoa' }}
-      />
-      <Drawer.Screen
         name="Vaccinations"
         component={VaccinationsScreen}
         options={{
