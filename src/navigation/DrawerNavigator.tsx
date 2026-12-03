@@ -49,7 +49,6 @@ export type DrawerParamList = {
   Species: undefined;
   CreateSpecies: { species?: Species } | undefined;
   Persons: undefined;
-  CreatePerson: { person?: Person } | undefined;
   Vaccinations: undefined;
   CreateVaccination: { vaccination?: Vaccination } | undefined;
 };
