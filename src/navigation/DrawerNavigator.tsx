@@ -9,7 +9,6 @@ import CreateAnimalScreen from '../screens/CreateAnimalScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
-import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
