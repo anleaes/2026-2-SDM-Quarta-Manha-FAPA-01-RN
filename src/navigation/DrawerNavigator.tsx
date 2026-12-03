@@ -1,29 +1,37 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import AnimalsScreen from '../screens/AnimalsScreen';
 import AppointmentsScreen, { Appointment } from '../screens/AppointmentsScreen';
 import BatchesScreen from '../screens/BatchesScreen';
+import CertificatesScreen from '../screens/CertificatesScreen';
+import CreateAnimalScreen from '../screens/CreateAnimalScreen';
 import CreateAppointmentScreen from '../screens/CreateAppointmentScreen';
 import CreateBatchScreen from '../screens/CreateBatchScreen';
 import CreateManufacturerScreen from '../screens/CreateManufacturerScreen';
+import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
+import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
+import CreateTutorScreen from '../screens/CreateTutorScreen';
+import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import ManufacturersScreen from '../screens/ManufacturersScreen';
+import PersonsScreen, { Person } from '../screens/PersonsScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
-import TutorsScreen from '../screens/TutorsScreen';
-import VaccinesScreen from '../screens/VaccinesScreen';
-import PersonsScreen, { Person } from '../screens/PersonsScreen';
-import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
+import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
+import TutorsScreen, { Tutor } from '../screens/TutorsScreen';
 import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
+import VaccinesScreen from '../screens/VaccinesScreen';
 
 export type DrawerParamList = {
   Login: undefined;
   Home: undefined;
+  Animals: undefined;
+  CreateAnimal: undefined;
   Prescriptions: undefined;
   CreatePrescription: undefined;
   Recipes: undefined;
@@ -35,9 +43,14 @@ export type DrawerParamList = {
   Manufacturers: undefined;
   CreateManufacturer: undefined;
   Tutors: undefined;
+  CreateTutor: { tutor?: Tutor } | undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
+  Certificates: undefined;
+  Species: undefined;
+  CreateSpecies: { species?: Species } | undefined;
   Persons: undefined;
+  CreatePerson: { person?: Person } | undefined;
   Vaccinations: undefined;
   CreateVaccination: { vaccination?: Vaccination } | undefined;
 };
@@ -69,6 +82,19 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+      <Drawer.Screen
+        name="Animals"
+        component={AnimalsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="paw-outline" size={size} color={color} />,
+          title: 'Animais',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateAnimal"
+        component={CreateAnimalScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo animal' }}
       />
       <Drawer.Screen
         name="Prescriptions"
@@ -144,6 +170,11 @@ const DrawerNavigator = () => {
         }}
       />
       <Drawer.Screen
+        name="CreateTutor"
+        component={CreateTutorScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Tutor' }}
+      />
+      <Drawer.Screen
         name="Appointments"
         component={AppointmentsScreen}
         options={{
@@ -157,12 +188,25 @@ const DrawerNavigator = () => {
         options={{ drawerItemStyle: { display: 'none' }, title: 'Agendamento' }}
       />
       <Drawer.Screen
+        name="Certificates"
+        component={CertificatesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="ribbon-outline" size={size} color={color} />,
+          title: 'Certificados',
+        }}
+      />
+      <Drawer.Screen
         name="Persons"
         component={PersonsScreen}
         options={{
           drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
           title: 'Pessoas',
         }}
+      />
+      <Drawer.Screen
+        name="CreatePerson"
+        component={CreatePersonScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Pessoa' }}
       />
       <Drawer.Screen
         name="Vaccinations"
@@ -176,6 +220,19 @@ const DrawerNavigator = () => {
         name="CreateVaccination"
         component={CreateVaccinationScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Vacinação' }}
+      />
+      <Drawer.Screen
+        name="Species"
+        component={SpeciesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="paw-outline" size={size} color={color} />,
+          title: 'Espécies',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateSpecies"
+        component={CreateSpeciesScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Espécie' }}
       />
     </Drawer.Navigator>
   );
