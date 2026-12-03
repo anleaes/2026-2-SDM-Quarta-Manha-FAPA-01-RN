@@ -13,6 +13,7 @@ import CreatePersonScreen from '../screens/CreatePersonScreen';
 import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
 import CreateRecipeScreen from '../screens/CreateRecipeScreen';
 import CreateSpeciesScreen from '../screens/CreateSpeciesScreen';
+import CreateTutorScreen from '../screens/CreateTutorScreen';
 import CreateVaccinationScreen from '../screens/CreateVaccinationScreen';
 import CreateVaccineScreen from '../screens/CreateVaccineScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -22,7 +23,7 @@ import PersonsScreen, { Person } from '../screens/PersonsScreen';
 import PrescriptionsScreen from '../screens/PrescriptionsScreen';
 import RecipesScreen from '../screens/RecipesScreen';
 import SpeciesScreen, { Species } from '../screens/SpeciesScreen';
-import TutorsScreen from '../screens/TutorsScreen';
+import TutorsScreen, { Tutor } from '../screens/TutorsScreen';
 import VaccinationsScreen, { Vaccination } from '../screens/VaccinationsScreen';
 import VaccinesScreen from '../screens/VaccinesScreen';
 
@@ -42,6 +43,7 @@ export type DrawerParamList = {
   Manufacturers: undefined;
   CreateManufacturer: undefined;
   Tutors: undefined;
+  CreateTutor: { tutor?: Tutor } | undefined;
   Appointments: undefined;
   CreateAppointment: { appointment?: Appointment } | undefined;
   Certificates: undefined;
@@ -166,6 +168,11 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
           title: 'Tutores',
         }}
+      />
+      <Drawer.Screen
+        name="CreateTutor"
+        component={CreateTutorScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Tutor' }}
       />
       <Drawer.Screen
         name="Appointments"
